@@ -39,3 +39,15 @@ python run_benchmark.py --models vit_lora --modes within --seeds 0 1 2 3 4 \
 - `glaucoma_bench/training/hpo.py` — TPE Bayesian search (rank, dropout, lr)
 - `glaucoma_bench/training/engine.py` — weighted BCE, balanced sampling, best-val-F1 checkpoints, TTA, MCC threshold
 - `glaucoma_bench/models/lora.py` — LoRA on all attention and MLP projections
+
+##Reference
+If you use this code, please cite:
+@article{alhasson2026bayesian,
+  title   = {Bayesian-Optimised Low-Rank Adaptation of Vision Transformers
+             for Glaucoma Classification},
+  author  = {Alhasson, Haifa F. and Alharbi, Shuaa S. and Alluwimi, Muhammed S.},
+  journal = {Bioengineering},
+  year    = {2026},
+  note    = {Manuscript bioengineering-4734501, in revision}
+}
+
