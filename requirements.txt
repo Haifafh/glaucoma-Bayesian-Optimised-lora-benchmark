@@ -1,0 +1,10 @@
+torch>=1.13
+torchvision
+timm
+optuna
+numpy
+pandas
+scikit-learn
+pyyaml
+scipy
+matplotlib

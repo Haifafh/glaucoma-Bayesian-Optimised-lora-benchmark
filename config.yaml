@@ -1,0 +1,61 @@
+# ============================================================================
+# Glaucoma-LoRA Benchmark — dataset layout configuration
+# ----------------------------------------------------------------------------
+# Place each public dataset under data/raw/<name> (see README for download
+# sources). Adjust the layout entries below if your download has a different
+# folder structure — the adapters support three layouts:
+#
+#   layout: folders  -> images grouped in class sub-directories
+#   layout: csv      -> a metadata CSV maps image files to labels
+#   layout: filename -> label encoded in the file name (regex)
+#
+# Label convention everywhere: 0 = normal, 1 = glaucoma.
+# ============================================================================
+
+datasets:
+
+  rim_one:
+    root: data/raw/RIM-ONE            # RIM-ONE release 3 (or RIM-ONE DL)
+    layout: folders
+    normal_dirs:   [Normal, normal, healthy, Normal_Healthy]
+    glaucoma_dirs: [Glaucoma, glaucoma, Glaucomatous, glaucomatous]
+    # RIM-ONE DL names files like "N-..." / "G-..."; uncomment to use:
+    # layout: filename
+    # normal_pattern:   '^[Nn][-_]'
+    # glaucoma_pattern: '^[Gg][-_]'
+
+  drishti_gs:
+    root: data/raw/Drishti-GS         # Drishti-GS1 (101 images)
+    layout: folders                   # NORMAL/GLAUCOMA class subfolders
+
+  hygd:
+    root: data/raw/HYGD               # Hillel Yaffe Glaucoma Dataset (PhysioNet)
+    layout: csv
+    csv: Labels.csv                   # official PhysioNet metadata file
+    image_col: image                  # column with the file name
+    label_col: label                  # GON- / GON+ (auto-mapped)
+    image_subdir: Images              # folder containing the PNGs
+
+  origa:
+    root: data/raw/ORIGA
+    layout: csv
+    csv: ORIGA_all.csv
+
+  acrima:
+    root: data/raw/ACRIMA
+    layout: folders
+    normal_dirs:   ["Non Glaucoma", "Normal"]
+    glaucoma_dirs: ["Glaucoma"]
+
+  # --- synthetic datasets used by the --smoke self-test (no download) ------
+  smoke_a:
+    root: data/raw/smoke_a
+    layout: folders
+    normal_dirs:   [normal]
+    glaucoma_dirs: [glaucoma]
+
+  smoke_b:
+    root: data/raw/smoke_b
+    layout: folders
+    normal_dirs:   [normal]
+    glaucoma_dirs: [glaucoma]
