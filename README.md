@@ -1,4 +1,5 @@
-# Glaucoma-LoRA Benchmark
+# Glaucoma-Bayesian-Optimised-lora-benchmark
+
 
 Companion code for *Bayesian-Optimised Low-Rank Adaptation of Vision
 Transformers for Glaucoma Classification* (Bioengineering, manuscript
