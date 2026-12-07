@@ -41,6 +41,7 @@ python run_benchmark.py --models vit_lora --modes within --seeds 0 1 2 3 4 \
 - `glaucoma_bench/models/lora.py` — LoRA on all attention and MLP projections
 
 ##Reference
+```
 If you use this code, please cite:
 @article{alhasson2026bayesian,
   title   = {Bayesian-Optimised Low-Rank Adaptation of Vision Transformers
